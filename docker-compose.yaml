@@ -1,0 +1,25 @@
+services:
+  # O control vai ser a máquina control na simulação
+  control:
+    # buildando a imagem do dockerfile
+    build: .
+    container_name: control
+    # Para o container ficar continuar rodando quando haver um docker compose up, pq sem isso, se haver um docker compose up no container, ele roda e para imediatamente pq esse container control não faz nada, com isso, ele fica rodando eternamente
+    command: ["tail", "-f", "/dev/null"]
+    hostname: control
+    volumes:
+      - .:/root/ansible
+
+  node1:
+    # buildando a imagem do dockerfile
+    build: .
+    container_name: node1
+    command: ["tail", "-f", "/dev/null"]
+    hostname: node1
+
+  node2:
+    # buildando a imagem do dockerfile
+    build: .
+    container_name: node2
+    command: ["tail", "-f", "/dev/null"]
+    hostname: node2
